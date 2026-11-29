@@ -137,19 +137,24 @@ export function createWriterEditor({
 }
 
 export function syncWriterTitle({
-  editor, markdownRef, syncingRef, title,
+  editor, markdownRef, syncingRef, title, normalizeMarkdown, hydrateMarkdown,
 }: {
   editor: Crepe | null;
   markdownRef: { current: string };
   syncingRef: { current: boolean };
   title: string;
+  normalizeMarkdown?: (markdown: string) => string;
+  hydrateMarkdown?: (markdown: string) => string;
 }) {
   if (!editor) return;
-  const nextMarkdown = markdownWithTitle(markdownRef.current, title);
-  if (nextMarkdown === markdownRef.current) return;
-  syncingRef.current = true;
+  // The listener's cached Markdown can lag the current editor document.
+  const currentMarkdown = editor.getMarkdown();
+  const normalizedMarkdown = normalizeMarkdown?.(currentMarkdown) ?? currentMarkdown;
+  const nextMarkdown = markdownWithTitle(normalizedMarkdown, title);
   markdownRef.current = nextMarkdown;
-  editor.editor.action(replaceAll(nextMarkdown, true));
+  if (nextMarkdown === normalizedMarkdown) return;
+  syncingRef.current = true;
+  editor.editor.action(replaceAll(hydrateMarkdown?.(nextMarkdown) ?? nextMarkdown, true));
   window.setTimeout(() => { syncingRef.current = false; }, 0);
 }
 
