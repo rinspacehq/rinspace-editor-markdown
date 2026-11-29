@@ -387,6 +387,8 @@ export const MarkdownWriter = forwardRef<MarkdownWriterHandle, MarkdownWriterPro
           markdownRef: refs.markdown,
           syncingRef: refs.syncing,
           title: value,
+          normalizeMarkdown,
+          hydrateMarkdown: props.hydrateMarkdown,
         });
       }
     };
