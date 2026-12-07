@@ -1,6 +1,6 @@
 {
   "name": "@rinspacehq/markdown-writer",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Rinspace Markdown Editor built with Milkdown and Crepe",
   "license": "MIT",
   "type": "module",
@@ -29,6 +29,10 @@
       "types": "./dist/page.d.ts",
       "import": "./dist/page.js"
     },
+    "./document": {
+      "types": "./dist/DocumentEditor.d.ts",
+      "import": "./dist/document.js"
+    },
     "./writer.css": "./dist/writer.css",
     "./latex-editor": {
       "types": "./dist/LatexBlockEditor.d.ts",
@@ -48,34 +52,34 @@
     "pack:check": "npm pack --dry-run"
   },
   "peerDependencies": {
+    "@codemirror/commands": ">=6.10.3 <7",
+    "@codemirror/lang-markdown": ">=6.3.2 <7",
+    "@codemirror/language": ">=6.12.3 <7",
+    "@codemirror/state": ">=6.6.0 <7",
+    "@codemirror/view": ">=6.43.1 <7",
+    "@lezer/highlight": "1.2.3",
     "@milkdown/crepe": "7.22.2",
     "@milkdown/kit": "7.22.2",
-    "@codemirror/commands": "6.10.3",
-    "@codemirror/lang-markdown": "6.5.0",
-    "@codemirror/language": "6.12.3",
-    "@codemirror/state": "6.6.0",
-    "@codemirror/view": "6.43.1",
-    "@lezer/highlight": "1.2.3",
     "katex": "^0.19.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@milkdown/crepe": "7.22.2",
-    "@milkdown/kit": "7.22.2",
     "@codemirror/commands": "6.10.3",
     "@codemirror/lang-markdown": "6.5.0",
     "@codemirror/language": "6.12.3",
     "@codemirror/state": "6.6.0",
     "@codemirror/view": "6.43.1",
     "@lezer/highlight": "1.2.3",
+    "@milkdown/crepe": "7.22.2",
+    "@milkdown/kit": "7.22.2",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
     "katex": "0.19.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "@types/react": "19.2.18",
-    "@types/react-dom": "19.2.4",
     "typescript": "5.9.3",
-    "vite": "6.4.3",
+    "vite": "6.4.6",
     "vitest": "5.0.3"
   },
   "overrides": {

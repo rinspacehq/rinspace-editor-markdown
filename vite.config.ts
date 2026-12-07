@@ -10,6 +10,7 @@ export default defineConfig({
         interactions: fileURLToPath(new URL('./src/interactions.ts', import.meta.url)),
         writer: fileURLToPath(new URL('./src/writer.tsx', import.meta.url)),
         page: fileURLToPath(new URL('./src/page.ts', import.meta.url)),
+        document: fileURLToPath(new URL('./src/DocumentEditor.tsx', import.meta.url)),
         'latex-editor': fileURLToPath(new URL('./src/LatexBlockEditor.tsx', import.meta.url)),
         'code-editor': fileURLToPath(new URL('./src/CodeMirrorEditor.tsx', import.meta.url)),
       },

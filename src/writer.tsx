@@ -68,12 +68,15 @@ export type CreateWriterEditorOptions = {
   imageCaptionPlaceholder?: string;
   imageUploadPlaceholder?: string;
   mathTrust?: boolean;
+  /** File editors own their headings; the default retains article title rules. */
+  documentMode?: boolean;
+  showToolbar?: boolean;
 };
 
 export function createWriterEditor({
   root, defaultValue, headingOptions, placeholder = false, openMath,
   mathLabel, extendTopBar, uploadImage, imageCaptionPlaceholder,
-  imageUploadPlaceholder, mathTrust = false,
+  imageUploadPlaceholder, mathTrust = false, documentMode = false, showToolbar = true,
 }: CreateWriterEditorOptions) {
   const featureConfigs: NonNullable<CrepeConfig['featureConfigs']> = {
     [Crepe.Feature.TopBar]: {
@@ -99,7 +102,7 @@ export function createWriterEditor({
       },
     },
     [Crepe.Feature.BlockEdit]: {
-      textGroup: { h1: null },
+      ...(documentMode ? {} : { textGroup: { h1: null } }),
       advancedGroup: { math: null },
     },
     [Crepe.Feature.Latex]: {
@@ -122,9 +125,9 @@ export function createWriterEditor({
     features: {
       [Crepe.Feature.CodeMirror]: true,
       [Crepe.Feature.Latex]: true,
-      [Crepe.Feature.Toolbar]: true,
+      [Crepe.Feature.Toolbar]: showToolbar,
       [Crepe.Feature.BlockEdit]: true,
-      [Crepe.Feature.TopBar]: true,
+      [Crepe.Feature.TopBar]: showToolbar,
       [Crepe.Feature.Table]: true,
       [Crepe.Feature.ImageBlock]: Boolean(uploadImage),
       [Crepe.Feature.LinkTooltip]: true,
@@ -132,7 +135,7 @@ export function createWriterEditor({
     },
     featureConfigs,
   });
-  registerWritingEnhancements(editor, { titleMode: 'first-block' });
+  registerWritingEnhancements(editor, { titleMode: documentMode ? 'document' : 'first-block' });
   return editor;
 }
 
