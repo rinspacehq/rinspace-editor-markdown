@@ -57,3 +57,28 @@ The repository is named `rinspace-editor-markdown` to group Rinspace's first-par
 ## License and attribution
 
 Rinspace's original page code, plugins, example, and creator in this repository are MIT licensed; see [LICENSE](LICENSE). [Milkdown and Crepe](https://github.com/Milkdown/milkdown) are maintained by the Milkdown project and retain their own MIT license and attribution. CodeMirror, KaTeX, and other dependencies retain their respective licenses. This repository does not claim ownership of Milkdown or its built-in editor features.
+
+### File workbench integration
+
+The `/document` entry exports `DocumentEditor` and `DocumentEditorHandle` for
+file-based hosts. It reuses the same Crepe writing and math engine without an
+article title field or publishing UI. Document mode preserves H1 headings;
+existing `createWriterEditor` calls retain their article title behavior.
+
+```tsx
+import { DocumentEditor, type DocumentEditorHandle } from '@rinspacehq/markdown-writer/document';
+import '@rinspacehq/markdown-writer/writer.css';
+
+<DocumentEditor markdown={source} onChange={setSource} readOnly={false} />
+```
+
+The host owns file identity, drafts, assets, authentication and saving. `onChange`
+reports every document transaction synchronously. Use the handle's `flush()`
+before an explicit save, file switch or external edit to commit an open display
+formula buffer; ordinary background reads must not close that buffer. The optional
+`configure(crepe)` hook installs host plugins before creation, and `onReady`
+receives the Milkdown editor for validated external edit transactions. `showToolbar`
+defaults to true; a host supplying its own toolbar can disable it and call
+`insertDisplayMath()`. `readOnly` updates the live editor without recreating it.
+
+Available starting with version 0.3.6. File hosts should pin a reviewed package artifact.

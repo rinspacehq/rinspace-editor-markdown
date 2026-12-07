@@ -57,3 +57,13 @@ Milkdown Crepe 的 LaTeX、CodeMirror、Table、Toolbar、BlockEdit、TopBar 和
 ## 协议与致谢
 
 本仓库中由 Rinspace 编写的页面代码、插件、示例和创建器采用 MIT 协议，见 [LICENSE](LICENSE)。[Milkdown 与 Crepe](https://github.com/Milkdown/milkdown) 由 Milkdown 项目维护，保留其 MIT 协议和归属。CodeMirror、KaTeX 等依赖也分别保留各自许可证。本仓库不声称拥有 Milkdown 或其内建编辑功能。
+
+### 文件工作台接入
+
+`/document` 导出 `DocumentEditor` 与 `DocumentEditorHandle`，复用同一个 Crepe
+写作和数学内核，不包含文章标题字段或发布页面。文档模式保留 H1；原有文章模式默认
+行为不变。宿主负责文件身份、草稿、资源和保存，`onChange` 同步报告每次正文事务。
+显式保存、切换文件或外部改稿前调用 `flush()`，可提交尚在公式面板中的输入；后台只读
+操作不应关闭公式面板。`configure` 在创建前安装宿主插件，`onReady` 提供 Milkdown
+实例。宿主自带工具栏时可关闭 `showToolbar` 并调用 `insertDisplayMath()`；`readOnly`
+可更新现有实例。该 API 从 0.3.6 提供，文件宿主应固定消费经过审查的包。
